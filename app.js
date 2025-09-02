@@ -25,7 +25,8 @@ document.addEventListener("DOMContentLoaded", () => {
             credentials: "include"
         });
         const data = await res.json();
-        registerMsg.innerText = data.message || "Error";
+        if(data.message) registerMsg.innerText = data.message;
+        else regFail.innerText = "Error";
     });
 
     // Login
@@ -38,13 +39,14 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         const data = await res.json();
         accessToken = data.accessToken || "";
-        loginMsg.innerText = accessToken ? "Login successful!" : "Login failed!";
+        if(accessToken) loginMsg.innerText = "Login successful!";
+        else loginFail.innerText = "Login failed!";
     });
 
     // Guarded route
     guardedBtn.addEventListener("click", async () => {
         if (!accessToken) {
-            guardedMsg.innerText = "No access token. Please login first.";
+            guardedFail.innerText = "No access token. Please login first.";
             return;
         }
 
@@ -55,6 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         const data = await res.json();
-        guardedMsg.innerText = data.message || "Error";
+        if(data.message) guardedMsg.innerText = data.message;
+        else guardedFail.innerText = "Error";
     });
 });

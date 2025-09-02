@@ -3,19 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Auth SPA</title>
+<title>Authentication Demo</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<h1>Demo Page</h1>
-
 <div id="registerBox">
     <h2>Register</h2>
     <input type="email" id="registerEmail" placeholder="Email">
     <input type="password" id="registerPassword" placeholder="Password">
     <button id="registerBtn">Register</button>
     <p id="registerMsg"></p>
+    <p id="regFail"></p>
 </div>
 
 <div id="loginBox">
@@ -24,12 +22,14 @@
     <input type="password" id="loginPassword" placeholder="Password">
     <button id="loginBtn">Login</button>
     <p id="loginMsg"></p>
+    <p id="loginFail"></p>
 </div>
 
 <div id="guardedBox">
     <h2>Guarded Route</h2>
     <button id="guardedBtn">Access</button>
     <p id="guardedMsg"></p>
+    <p id="guardedFail"></p>
 </div>
 
 <script src="app.js"></script>
